@@ -1,0 +1,83 @@
+name: AI Code Review
+
+on:
+  pull_request:
+    types: [opened, synchronize]
+  workflow_dispatch:
+    inputs:
+      model:
+        description: "Model to use for AI feedback"
+        required: false
+        default: "gpt-5"
+
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
+jobs:
+  review:
+    runs-on: ubuntu-latest
+    env:
+      OPENAI_API_KEY: ${{ secrets.OPENAI_API_KEY }}
+
+    steps:
+      - name: Checkout code
+        uses: actions/checkout@v3
+        with:
+          fetch-depth: 0
+
+      - name: Run ESLint
+        run: |
+          npm install eslint --no-save || true
+          npx eslint . || true
+
+      - name: Get PR Diff
+        run: |
+          git diff --unified=0 ${{ github.event.pull_request.base.sha }} ${{ github.sha }} > pr_diff.txt
+          split -b 50k pr_diff.txt diff_chunk_  # Split into 50KB chunks
+          echo "DIFF_CHUNKS=$(ls diff_chunk_* | tr '\n' ' ')" >> $GITHUB_ENV
+
+      - name: Get Changed Files
+        run: |
+          git diff --name-only ${{ github.event.pull_request.base.sha }} ${{ github.sha }} > changed_files.txt
+          echo "CHANGED_FILES=$(cat changed_files.txt | tr '\n' ', ')" >> $GITHUB_ENV
+
+      - name: Run AI Feedback in Chunks
+        run: |
+          MODEL="${{ github.event.inputs.model || 'gpt-5' }}"
+          echo "" > ai_feedback.txt
+          for FILE in $DIFF_CHUNKS; do
+            DIFF=$(jq -Rs . < $FILE)
+            PROMPT=$(printf "Here is part of the PR diff:\n\n%s\n\nChanged files: %s\n\nPlease review this chunk of code. Identify bugs, explain fixes, and ensure consistency." "$DIFF" "$CHANGED_FILES")
+            
+            RESPONSE=$(curl -s https://api.openai.com/v1/chat/completions \
+              -H "Content-Type: application/json" \
+              -H "Authorization: Bearer $OPENAI_API_KEY" \
+              -d "{
+                \"model\": \"$MODEL\",
+                \"messages\": [
+                  {\"role\": \"system\", \"content\": \"You are a senior software engineer reviewing pull requests.\"},
+                  {\"role\": \"user\", \"content\": $PROMPT | jq -Rs .}
+                ],
+                \"temperature\": 0.3
+              }")
+            
+            FEEDBACK=$(echo "$RESPONSE" | jq -r '.choices[0].message.content // "No feedback for this chunk."')
+            echo -e "\n---\nFeedback for $FILE:\n$FEEDBACK" >> ai_feedback.txt
+          done
+          echo "AI_FEEDBACK_FILE=ai_feedback.txt" >> $GITHUB_ENV
+
+      - name: Post AI Feedback as comment
+        uses: actions/github-script@v6
+        with:
+          github-token: ${{ secrets.GITHUB_TOKEN }}
+          script: |
+            const fs = require('fs');
+            const feedback = fs.readFileSync(process.env.AI_FEEDBACK_FILE, 'utf8');
+            await github.rest.issues.createComment({
+              issue_number: context.issue.number,
+              owner: context.repo.owner,
+              repo: context.repo.repo,
+              body: `🤖 **AI Code Review**\n\n${feedback}`
+            });

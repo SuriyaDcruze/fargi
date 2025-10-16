@@ -1,0 +1,68 @@
+{
+  "totalRows": 16,
+  "columns": [
+    "__EMPTY",
+    "__EMPTY_1",
+    "__EMPTY_2"
+  ],
+  "sampleRows": [
+    {
+      "__EMPTY": "Catalogo AGEA",
+      "__EMPTY_1": "0-normativa2024-2027",
+      "__EMPTY_2": "Elenco delle categorie di occupazione del suolo previste dalla normativa di applicazione della Riforma PAC"
+    },
+    {
+      "__EMPTY_1": "1-CatalogoAGEA Occupazioni",
+      "__EMPTY_2": "Catalogo AGEA delle occupazioni del suolo – primi 4 livelli. La colonna AB evidenzia la possibilità di dichiarare varietà; queste sono elencate nel successivo foglio di lavoro 2-CatalogoAGEA Varietà."
+    },
+    {
+      "__EMPTY_2": "Dal 2020 sono state aggiunte le Classi di riferimento monitoraggio 2020 (colonne AC e AD), utilizzate in applicazione dell’articolo 40bis del reg. UE n. 809/2014."
+    },
+    {
+      "__EMPTY_2": "La colonna AE evidenzia la versione del catalogo con cui si è proceduto a ridefinire il livello normativo di riferimento dell’occupazione del suolo; le classificazioni precedenti sono evidenziate nelle colonne da AH a AL. La ricodifica ha spesso comportato una variazione riguardo alla necessità di prendere in considerazione Famiglia, Genere, Specie; di conseguenza, è possibile che ci siano state variazioni nelle colonne da T a Y."
+    },
+    {
+      "__EMPTY_2": "La colonna AF evidenzia la versione del catalogo con cui si è proceduto ad inserire nuove occupazioni."
+    },
+    {
+      "__EMPTY_2": "La colonna AG evidenzia la versione del catalogo con cui si è proceduto a chiudere occupazioni già utilizzate ma ritenute obsolete."
+    },
+    {
+      "__EMPTY_1": "2-CatalogoAGEA Varietà",
+      "__EMPTY_2": "Elenco delle varietà dichiarabili per ciascuna occupazione del suolo che le prevede"
+    },
+    {
+      "__EMPTY_2": "La colonna G evidenzia la versione del catalogo con cui si è proceduto ad inserire nuove varietà."
+    },
+    {
+      "__EMPTY_2": "La colonna J evidenzia la versione del catalogo con cui si è proceduto a chiudere varietà già utilizzate ma ritenute obsolete."
+    },
+    {
+      "__EMPTY_1": "3-RaccordoCodifica3-5",
+      "__EMPTY_2": "Relazione tra la codifica a 3 livelli, in uso fino al 2015, e l’attuale codifica a 5 livelli."
+    },
+    {
+      "__EMPTY": "Matrice Prodotti-Interventi DU",
+      "__EMPTY_1": "4-MatriceDU",
+      "__EMPTY_2": "Riporta le relazioni tra le occupazioni del suolo e i regimi di intervento richiedibili nella DU."
+    },
+    {
+      "__EMPTY_2": "La colonna DC evidenzia la versione del catalogo con cui si è proceduto ad inserire nuove occupazioni."
+    },
+    {
+      "__EMPTY_2": "La colonna DD evidenzia la versione del catalogo con cui si è proceduto a chiudere occupazioni già utilizzate ma ritenute obsolete."
+    },
+    {
+      "__EMPTY_2": "La colonna DE evidenzia la versione del catalogo con cui si è proceduto a ridefinire il livello normativo di riferimento dell’occupazione del suolo; le classificazioni precedenti sono evidenziate nelle colonne da DF a DJ."
+    },
+    {
+      "__EMPTY_1": "5-Interventi DU",
+      "__EMPTY_2": "Riporta i regimi di intervento richiedibili nella DU"
+    },
+    {
+      "__EMPTY_1": "6-Aiuti accoppiati DU (CS)",
+      "__EMPTY_2": "Evidenzia gli aiuti accoppiati per le superfici richiedibili in funzione della Regione di ubicazione dei terreni"
+    }
+  ],
+  "uniqueCrops": []
+}
